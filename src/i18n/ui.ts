@@ -35,8 +35,6 @@ export const ui = {
 
     // Footer
     'footer.tools': 'Proyectos',
-    'footer.tools.invoice': 'generar-factura.com',
-    'footer.tools.morningpages': 'morningpages.today',
     'footer.legal.notice': 'Aviso legal',
     'footer.legal.privacy': 'Privacidad',
     'footer.legal.cookies': 'Cookies',
@@ -69,8 +67,6 @@ export const ui = {
 
     // Footer
     'footer.tools': 'Projects',
-    'footer.tools.invoice': 'generar-factura.com',
-    'footer.tools.morningpages': 'morningpages.today',
     'footer.legal.notice': 'Legal notice',
     'footer.legal.privacy': 'Privacy',
     'footer.legal.cookies': 'Cookies',

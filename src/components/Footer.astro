@@ -13,46 +13,49 @@ const legalLinks =
   lang === 'es'
     ? { notice: '/legal/aviso-legal/', privacy: '/legal/privacidad/', cookies: '/legal/cookies/' }
     : { notice: '/en/legal/legal-notice/', privacy: '/en/legal/privacy/', cookies: '/en/legal/cookies/' };
+
+const projects = [
+  { label: 'maxi.io', href: 'https://maxi.io/' },
+  { label: 'picofolio.app', href: 'https://picofolio.app/' },
+  { label: 'generar-factura.com', href: 'https://generar-factura.com/' },
+  { label: 'morningpages.today', href: 'https://morningpages.today/' },
+];
 ---
 
 <footer class="mt-auto border-t border-line">
-  <div class="mx-auto flex max-w-5xl flex-col gap-6 px-6 py-10 text-xs text-fg-faint sm:flex-row sm:items-center sm:justify-between">
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px]">
-      <span>{t('footer.copyright')}</span>
-      <span aria-hidden="true" class="text-line-strong">/</span>
-      <a
-        id="footer-email"
-        href={legalLinks.notice}
-        class="text-fg-muted transition-colors hover:text-fg"
-      >
-        info [at] mxmn.net
-      </a>
+  <div class="mx-auto flex max-w-5xl flex-col gap-5 px-6 py-9 font-mono text-[11px] text-fg-faint">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+      <span class="uppercase tracking-[0.14em] text-fg-faint/70">{t('footer.tools')}</span>
+      {projects.map((project) => (
+        <a
+          href={project.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-fg-muted transition-colors hover:text-fg"
+        >
+          {project.label}
+        </a>
+      ))}
     </div>
 
-    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px]">
-      <span class="uppercase tracking-[0.12em] text-fg-faint/70">{t('footer.tools')}:</span>
-      <a
-        href="https://generar-factura.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-fg-muted transition-colors hover:text-fg"
-      >
-        {t('footer.tools.invoice')}
-      </a>
-      <a
-        href="https://morningpages.today/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-fg-muted transition-colors hover:text-fg"
-      >
-        {t('footer.tools.morningpages')}
-      </a>
-    </div>
+    <div class="flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span>{t('footer.copyright')}</span>
+        <span aria-hidden="true" class="text-line-strong">/</span>
+        <a
+          id="footer-email"
+          href={legalLinks.notice}
+          class="text-fg-muted transition-colors hover:text-fg"
+        >
+          info [at] mxmn.net
+        </a>
+      </div>
 
-    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px]">
-      <a href={legalLinks.notice} class="transition-colors hover:text-fg">{t('footer.legal.notice')}</a>
-      <a href={legalLinks.privacy} class="transition-colors hover:text-fg">{t('footer.legal.privacy')}</a>
-      <a href={legalLinks.cookies} class="transition-colors hover:text-fg">{t('footer.legal.cookies')}</a>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <a href={legalLinks.notice} class="transition-colors hover:text-fg">{t('footer.legal.notice')}</a>
+        <a href={legalLinks.privacy} class="transition-colors hover:text-fg">{t('footer.legal.privacy')}</a>
+        <a href={legalLinks.cookies} class="transition-colors hover:text-fg">{t('footer.legal.cookies')}</a>
+      </div>
     </div>
   </div>
 </footer>
