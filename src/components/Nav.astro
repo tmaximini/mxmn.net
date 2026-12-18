@@ -12,8 +12,6 @@ const t = useTranslations(lang);
 const altLang = getAlternateLang(lang);
 const activePath = currentPath ?? Astro.url.pathname;
 const altHref = getAlternatePath(activePath, lang);
-const isHome = activePath === '/' || activePath === '/en' || activePath === '/en/';
-const contactHref = isHome ? '#contact' : `${getLocalePath(lang)}#contact`;
 ---
 
 <header class="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-md">
@@ -28,14 +26,7 @@ const contactHref = isHome ? '#contact' : `${getLocalePath(lang)}#contact`;
       </span>
     </a>
 
-    <nav class="flex items-center gap-5 sm:gap-6" aria-label="Primary">
-      <a
-        href={contactHref}
-        class="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted transition-colors hover:text-fg"
-      >
-        {t('nav.contact')}
-      </a>
-
+    <nav class="flex items-center gap-5" aria-label="Primary">
       <a
         href={altHref}
         class="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-faint transition-colors hover:text-fg"

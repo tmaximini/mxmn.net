@@ -17,7 +17,17 @@ const legalLinks =
 
 <footer class="mt-auto border-t border-line">
   <div class="mx-auto flex max-w-5xl flex-col gap-6 px-6 py-10 text-xs text-fg-faint sm:flex-row sm:items-center sm:justify-between">
-    <p class="font-mono text-[11px]">{t('footer.copyright')}</p>
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px]">
+      <span>{t('footer.copyright')}</span>
+      <span aria-hidden="true" class="text-line-strong">/</span>
+      <a
+        id="footer-email"
+        href={legalLinks.notice}
+        class="text-fg-muted transition-colors hover:text-fg"
+      >
+        info [at] mxmn.net
+      </a>
+    </div>
 
     <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px]">
       <span class="uppercase tracking-[0.12em] text-fg-faint/70">{t('footer.tools')}:</span>
@@ -46,3 +56,12 @@ const legalLinks =
     </div>
   </div>
 </footer>
+
+<script>
+  const el = document.getElementById('footer-email') as HTMLAnchorElement | null;
+  if (el) {
+    const addr = ['info', 'mxmn.net'].join('@');
+    el.textContent = addr;
+    el.href = `mailto:${addr}`;
+  }
+</script>
