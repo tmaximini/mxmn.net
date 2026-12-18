@@ -87,18 +87,6 @@ const schemas = [websiteSchema, orgSchema];
       rel="stylesheet"
     />
 
-    <script is:inline>
-      (() => {
-        try {
-          const stored = localStorage.getItem('mxmn-theme');
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (stored === 'dark' || (!stored && prefersDark)) {
-            document.documentElement.classList.add('dark');
-          }
-        } catch {}
-      })();
-    </script>
-
     <script type="application/ld+json" set:html={JSON.stringify(schemas)} />
   </head>
   <body class="bg-bg text-fg font-sans min-h-screen flex flex-col">

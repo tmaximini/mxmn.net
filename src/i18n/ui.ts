@@ -14,9 +14,6 @@ export const ui = {
     'meta.description':
       'mxmn technology SL. Ingeniería de software independiente desde Valencia. Arquitectura de sistemas, IA aplicada y operación a largo plazo.',
 
-    // Nav
-    'nav.theme': 'Cambiar tema',
-
     // Hero
     'hero.entity': 'mxmn technology s.l.',
     'hero.location': 'valencia, es',
@@ -50,9 +47,6 @@ export const ui = {
     'meta.title': 'mxmn technology SL — Software Engineering',
     'meta.description':
       'mxmn technology SL. Independent software engineering practice in Valencia. Production systems, applied AI, and long-term technical operations.',
-
-    // Nav
-    'nav.theme': 'Toggle theme',
 
     // Hero
     'hero.entity': 'mxmn technology s.l.',

@@ -60,22 +60,12 @@
         active: false,
       };
 
-      function getPalette() {
-        const dark = document.documentElement.classList.contains('dark');
-        return dark
-          ? {
-              base: [236, 236, 232] as const,
-              accent: [122, 162, 247] as const,
-              baseAlpha: 0.11,
-              maxAlpha: 0.42,
-            }
-          : {
-              base: [17, 17, 16] as const,
-              accent: [37, 85, 184] as const,
-              baseAlpha: 0.095,
-              maxAlpha: 0.36,
-            };
-      }
+      const PALETTE = {
+        base: [236, 236, 232] as const,
+        accent: [122, 162, 247] as const,
+        baseAlpha: 0.11,
+        maxAlpha: 0.42,
+      };
 
       function fieldAngle(x: number, y: number, t: number): number {
         const nx = x * 0.0028;
@@ -127,7 +117,7 @@
 
       function render(now: number, staticOnly = false) {
         const t = now * 0.001;
-        const palette = getPalette();
+        const palette = PALETTE;
 
         ctx!.clearRect(0, 0, width, height);
         ctx!.lineWidth = 1;
@@ -295,14 +285,6 @@
         if (document.hidden) stop();
         else start();
       });
-
-      // Re-render immediately on theme switch when in reduced-motion mode
-      const mo = new MutationObserver(() => {
-        if (prefersReducedMotion.matches) {
-          render(performance.now(), true);
-        }
-      });
-      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
       prefersReducedMotion.addEventListener('change', () => {
         stop();
