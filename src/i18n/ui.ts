@@ -19,7 +19,7 @@ export const ui = {
     'hero.location': 'valencia, es',
     'hero.title': 'Ingeniería de software independiente para sistemas en producción.',
     'hero.subtitle':
-      'Con sede en Valencia, fundada en 2026. Diseñamos, construimos y mantenemos plataformas técnicas duraderas e integraciones de IA aplicada para clientes en Europa y América.',
+      'Con sede en Valencia. Diseñamos, construimos y mantenemos plataformas técnicas duraderas e integraciones de IA aplicada para clientes en Europa y América.',
 
     // Focus
     'focus.index': 'Enfoque',
@@ -57,7 +57,7 @@ export const ui = {
     'hero.location': 'valencia, es',
     'hero.title': 'Independent software engineering for production systems.',
     'hero.subtitle':
-      'Based in Valencia, founded in 2026. We architect, build, and maintain long-lived software platforms and applied AI systems for clients across Europe and the Americas.',
+      'Based in Valencia. We architect, build, and maintain long-lived software platforms and applied AI systems for clients across Europe and the Americas.',
 
     // Focus
     'focus.index': 'Focus',
