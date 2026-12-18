@@ -1,137 +1,155 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-paper: #faf7f1;
-  --color-sand: #f2ece1;
-  --color-ink: #1b1712;
-  --color-accent: #bc4526;
-  --color-accent-hover: #9e3a1f;
-  /* legacy alias, keeps older classes working */
-  --color-surface: #f2ece1;
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-accent: var(--accent);
+}
+
+:root {
+  --bg: #f7f7f5;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #efefeb;
+  --fg: #111110;
+  --fg-muted: #575752;
+  --fg-faint: #87877f;
+  --border: rgb(17 17 16 / 0.09);
+  --border-strong: rgb(17 17 16 / 0.18);
+  --accent: #2555b8;
+  --status-dot: #1f7a53;
+  color-scheme: light;
+}
+
+html.dark {
+  --bg: #0b0c0e;
+  --bg-elevated: #121417;
+  --bg-subtle: #15171b;
+  --fg: #ecece8;
+  --fg-muted: #989ba3;
+  --fg-faint: #636770;
+  --border: rgb(236 236 232 / 0.09);
+  --border-strong: rgb(236 236 232 / 0.2);
+  --accent: #7aa2f7;
+  --status-dot: #4ade80;
+  color-scheme: dark;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    background-color: var(--bg);
+    color: var(--fg);
   }
 
   body {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
-  }
-
-  /* paper grain overlay */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    pointer-events: none;
-    opacity: 0.055;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    background-color: var(--bg);
+    color: var(--fg);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   ::selection {
-    background: rgb(188 69 38 / 0.22);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
   }
 
+  /* Legal document prose */
   .legal h1 {
-    font-family: var(--font-display);
     font-size: 2rem;
-    font-weight: 600;
-    color: var(--color-ink);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--fg);
     margin-bottom: 0.5rem;
-    line-height: 1.2;
+    line-height: 1.15;
   }
   .legal h2 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--color-ink);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--fg);
     margin-top: 2.5rem;
     margin-bottom: 0.75rem;
   }
   .legal p {
-    color: rgb(27 23 18 / 0.65);
+    color: var(--fg-muted);
     line-height: 1.75;
     margin-bottom: 1rem;
     font-size: 0.9375rem;
   }
   .legal ul {
     list-style: disc;
-    padding-left: 1.5rem;
+    padding-left: 1.25rem;
     margin-bottom: 1rem;
   }
   .legal li {
-    color: rgb(27 23 18 / 0.65);
+    color: var(--fg-muted);
     line-height: 1.75;
     margin-bottom: 0.25rem;
     font-size: 0.9375rem;
   }
   .legal a {
-    color: var(--color-accent);
+    color: var(--fg);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 3px;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
   }
   .legal a:hover {
-    color: var(--color-accent-hover);
+    color: var(--accent);
+    text-decoration-color: var(--accent);
   }
   .legal table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
     font-size: 0.875rem;
   }
   .legal th {
     text-align: left;
-    font-weight: 600;
-    color: var(--color-ink);
-    padding: 0.75rem 1rem;
-    border-bottom: 2px solid rgb(27 23 18 / 0.12);
+    font-weight: 500;
+    color: var(--fg);
+    padding: 0.75rem 0.75rem 0.75rem 0;
+    border-bottom: 1px solid var(--border-strong);
   }
   .legal td {
-    color: rgb(27 23 18 / 0.65);
-    padding: 0.75rem 1rem;
-    border-bottom: 1px solid rgb(27 23 18 / 0.06);
+    color: var(--fg-muted);
+    padding: 0.75rem 0.75rem 0.75rem 0;
+    border-bottom: 1px solid var(--border);
   }
   .legal strong {
-    color: var(--color-ink);
-    font-weight: 600;
+    color: var(--fg);
+    font-weight: 500;
   }
 }
 
-@utility bg-grid-warm {
-  background-image:
-    linear-gradient(to right, rgb(27 23 18 / 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(27 23 18 / 0.055) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 90% 85% at 50% 0%, black 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 0%, black 35%, transparent 100%);
-}
-
-@utility bg-grid-dark {
-  background-image:
-    linear-gradient(to right, rgb(250 247 241 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(250 247 241 / 0.05) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-@utility mono-label {
+.section-index {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--fg-faint);
 }
 
-@keyframes fade-up {
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes subtle-rise {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -139,27 +157,28 @@
   }
 }
 
-.animate-fade-up {
-  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+.animate-rise {
+  animation: subtle-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.animate-fade-up-delay-1 {
-  animation-delay: 0.1s;
-}
-.animate-fade-up-delay-2 {
-  animation-delay: 0.2s;
-}
-.animate-fade-up-delay-3 {
-  animation-delay: 0.3s;
+.animate-rise-1 {
+  animation-delay: 0.06s;
 }
 
-/* scroll reveal */
+.animate-rise-2 {
+  animation-delay: 0.12s;
+}
+
+.animate-rise-3 {
+  animation-delay: 0.18s;
+}
+
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(12px);
   transition:
-    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.is-visible {
@@ -168,10 +187,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-up,
-  .animate-fade-up-delay-1,
-  .animate-fade-up-delay-2,
-  .animate-fade-up-delay-3 {
+  .animate-rise,
+  .animate-rise-1,
+  .animate-rise-2,
+  .animate-rise-3 {
     animation: none;
   }
   .reveal {

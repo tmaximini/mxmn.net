@@ -1,0 +1,316 @@
+---
+// Subtle interactive harmonic vector-field lattice
+// Zero dependencies, DPR-aware, respects prefers-reduced-motion & dark/light theme.
+---
+
+<div
+  class="field-canvas-wrap pointer-events-none absolute inset-0 overflow-hidden"
+  aria-hidden="true"
+>
+  <canvas id="field-canvas" class="h-full w-full block"></canvas>
+</div>
+
+<style>
+  .field-canvas-wrap {
+    mask-image: radial-gradient(ellipse 95% 88% at 50% 34%, black 22%, transparent 82%);
+    -webkit-mask-image: radial-gradient(ellipse 95% 88% at 50% 34%, black 22%, transparent 82%);
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById('field-canvas') as HTMLCanvasElement | null;
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (ctx) {
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let rafId = 0;
+      let isVisible = true;
+      let isRunning = false;
+
+      // Grid configuration
+      const SPACING = 34;
+      const BASE_LEN = 8;
+      const INFLUENCE_RADIUS = 195;
+
+      interface Cell {
+        x: number;
+        y: number;
+        angle: number;
+        energy: number;
+      }
+
+      interface Ripple {
+        x: number;
+        y: number;
+        start: number;
+      }
+
+      let cells: Cell[] = [];
+      const ripples: Ripple[] = [];
+
+      const pointer = {
+        x: -9999,
+        y: -9999,
+        vx: 0,
+        vy: 0,
+        active: false,
+      };
+
+      function getPalette() {
+        const dark = document.documentElement.classList.contains('dark');
+        return dark
+          ? {
+              base: [236, 236, 232] as const,
+              accent: [122, 162, 247] as const,
+              baseAlpha: 0.11,
+              maxAlpha: 0.42,
+            }
+          : {
+              base: [17, 17, 16] as const,
+              accent: [37, 85, 184] as const,
+              baseAlpha: 0.095,
+              maxAlpha: 0.36,
+            };
+      }
+
+      function fieldAngle(x: number, y: number, t: number): number {
+        const nx = x * 0.0028;
+        const ny = y * 0.0028;
+        return (
+          Math.sin(nx + t * 0.35) * 0.65 +
+          Math.cos(ny - t * 0.28) * 0.65 +
+          Math.sin((nx + ny) * 0.7 + t * 0.18) * 0.4
+        );
+      }
+
+      function rebuildGrid() {
+        const rect = canvas!.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas!.width = Math.max(1, Math.floor(width * dpr));
+        canvas!.height = Math.max(1, Math.floor(height * dpr));
+        ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const cols = Math.ceil(width / SPACING) + 1;
+        const rows = Math.ceil(height / SPACING) + 1;
+        const offsetX = (width - (cols - 1) * SPACING) * 0.5;
+        const offsetY = (height - (rows - 1) * SPACING) * 0.5;
+
+        const nextCells: Cell[] = [];
+        const t = performance.now() * 0.001;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const x = offsetX + c * SPACING;
+            const y = offsetY + r * SPACING;
+            nextCells.push({
+              x,
+              y,
+              angle: fieldAngle(x, y, t),
+              energy: 0,
+            });
+          }
+        }
+        cells = nextCells;
+      }
+
+      function shortestAngleDelta(from: number, to: number): number {
+        let diff = ((to - from + Math.PI) % (Math.PI * 2)) - Math.PI;
+        if (diff < -Math.PI) diff += Math.PI * 2;
+        return diff;
+      }
+
+      function render(now: number, staticOnly = false) {
+        const t = now * 0.001;
+        const palette = getPalette();
+
+        ctx!.clearRect(0, 0, width, height);
+        ctx!.lineWidth = 1;
+        ctx!.lineCap = 'round';
+
+        // Prune expired ripples
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          if (now - ripples[i].start > 1600) ripples.splice(i, 1);
+        }
+
+        const radiusSq = INFLUENCE_RADIUS * INFLUENCE_RADIUS;
+
+        for (let i = 0; i < cells.length; i++) {
+          const cell = cells[i];
+          let targetAngle = fieldAngle(cell.x, cell.y, t);
+          let targetEnergy = 0;
+
+          if (!staticOnly && pointer.active) {
+            const dx = pointer.x - cell.x;
+            const dy = pointer.y - cell.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < radiusSq) {
+              const dist = Math.sqrt(distSq);
+              const falloff = 1 - dist / INFLUENCE_RADIUS;
+              const smooth = falloff * falloff * (3 - 2 * falloff);
+              const towardPointer = Math.atan2(dy, dx);
+              targetAngle = targetAngle + shortestAngleDelta(targetAngle, towardPointer) * smooth * 0.85;
+              targetEnergy = Math.max(targetEnergy, smooth);
+            }
+          }
+
+          if (!staticOnly && ripples.length > 0) {
+            for (let r = 0; r < ripples.length; r++) {
+              const rip = ripples[r];
+              const age = (now - rip.start) / 1000;
+              const waveRadius = age * 260;
+              const dx = cell.x - rip.x;
+              const dy = cell.y - rip.y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              const band = Math.abs(dist - waveRadius);
+              if (band < 48) {
+                const strength = (1 - band / 48) * Math.max(0, 1 - age / 1.5);
+                targetAngle += Math.sin((dist - waveRadius) * 0.08) * strength * 0.9;
+                targetEnergy = Math.max(targetEnergy, strength * 0.7);
+              }
+            }
+          }
+
+          if (staticOnly) {
+            cell.angle = targetAngle;
+            cell.energy = 0;
+          } else {
+            cell.angle += shortestAngleDelta(cell.angle, targetAngle) * 0.09;
+            cell.energy += (targetEnergy - cell.energy) * 0.1;
+          }
+
+          const len = BASE_LEN + cell.energy * 4.5;
+          const half = len * 0.5;
+          const cos = Math.cos(cell.angle);
+          const sin = Math.sin(cell.angle);
+
+          const e = cell.energy;
+          const r = Math.round(palette.base[0] + (palette.accent[0] - palette.base[0]) * e * 0.85);
+          const g = Math.round(palette.base[1] + (palette.accent[1] - palette.base[1]) * e * 0.85);
+          const b = Math.round(palette.base[2] + (palette.accent[2] - palette.base[2]) * e * 0.85);
+          const alpha = palette.baseAlpha + (palette.maxAlpha - palette.baseAlpha) * e;
+
+          ctx!.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+          ctx!.beginPath();
+          ctx!.moveTo(cell.x - cos * half, cell.y - sin * half);
+          ctx!.lineTo(cell.x + cos * half, cell.y + sin * half);
+          ctx!.stroke();
+        }
+      }
+
+      function tick(now: number) {
+        if (!isVisible || document.hidden || prefersReducedMotion.matches) {
+          isRunning = false;
+          return;
+        }
+        render(now, false);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function start() {
+        if (prefersReducedMotion.matches) {
+          render(performance.now(), true);
+          return;
+        }
+        if (!isRunning && isVisible && !document.hidden) {
+          isRunning = true;
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      function stop() {
+        if (rafId) cancelAnimationFrame(rafId);
+        isRunning = false;
+      }
+
+      function updatePointer(clientX: number, clientY: number) {
+        const rect = canvas!.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        if (x >= -INFLUENCE_RADIUS && x <= rect.width + INFLUENCE_RADIUS && y >= -INFLUENCE_RADIUS && y <= rect.height + INFLUENCE_RADIUS) {
+          pointer.vx = x - pointer.x;
+          pointer.vy = y - pointer.y;
+          pointer.x = x;
+          pointer.y = y;
+          pointer.active = true;
+        } else {
+          pointer.active = false;
+        }
+      }
+
+      window.addEventListener(
+        'pointermove',
+        (e) => {
+          updatePointer(e.clientX, e.clientY);
+        },
+        { passive: true },
+      );
+
+      window.addEventListener(
+        'pointerleave',
+        () => {
+          pointer.active = false;
+        },
+        { passive: true },
+      );
+
+      window.addEventListener(
+        'pointerdown',
+        (e) => {
+          if (prefersReducedMotion.matches) return;
+          const rect = canvas!.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+            ripples.push({ x, y, start: performance.now() });
+          }
+        },
+        { passive: true },
+      );
+
+      const ro = new ResizeObserver(() => {
+        rebuildGrid();
+        if (prefersReducedMotion.matches) {
+          render(performance.now(), true);
+        }
+      });
+      ro.observe(canvas);
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          isVisible = entries[0]?.isIntersecting ?? true;
+          if (isVisible) start();
+          else stop();
+        },
+        { threshold: 0 },
+      );
+      io.observe(canvas);
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop();
+        else start();
+      });
+
+      // Re-render immediately on theme switch when in reduced-motion mode
+      const mo = new MutationObserver(() => {
+        if (prefersReducedMotion.matches) {
+          render(performance.now(), true);
+        }
+      });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+      prefersReducedMotion.addEventListener('change', () => {
+        stop();
+        start();
+      });
+
+      rebuildGrid();
+      start();
+    }
+  }
+</script>

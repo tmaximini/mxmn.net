@@ -1,0 +1,43 @@
+---
+import { type Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const facts = [
+  { label: t('practice.founded.label'), value: t('practice.founded.value') },
+  { label: t('practice.base.label'), value: t('practice.base.value') },
+  { label: t('practice.reach.label'), value: t('practice.reach.value') },
+  { label: t('practice.availability.label'), value: t('practice.availability.value') },
+];
+---
+
+<section class="border-b border-line">
+  <div class="mx-auto max-w-5xl px-6 py-20 sm:py-24 reveal">
+    <p class="section-index">{t('practice.index')}</p>
+
+    <div class="mt-10 grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
+      <p class="text-xl leading-[1.45] font-normal tracking-[-0.02em] text-fg sm:text-2xl md:col-span-6">
+        {t('practice.statement')}
+      </p>
+
+      <dl class="divide-y divide-line border-y border-line md:col-span-5 md:col-start-8">
+        {facts.map((fact) => (
+          <div class="flex items-baseline justify-between gap-4 py-3.5 text-sm">
+            <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-fg-faint">
+              {fact.label}
+            </dt>
+            <dd class="text-right text-fg-muted">
+              {fact.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
