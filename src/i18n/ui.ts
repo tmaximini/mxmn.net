@@ -25,7 +25,6 @@ export const ui = {
     'hero.title': 'Ingeniería de software independiente para sistemas en producción.',
     'hero.subtitle':
       'Desde Valencia desde 2016. Diseñamos, construimos y mantenemos plataformas técnicas duraderas e integraciones de IA aplicada para un número reducido de clientes en Europa y América.',
-    'hero.status': 'Actualmente enfocados en clientes existentes.',
 
     // Focus
     'focus.index': '01 / Enfoque',
@@ -92,7 +91,6 @@ export const ui = {
     'hero.title': 'Independent software engineering for production systems.',
     'hero.subtitle':
       'Operating from Valencia since 2016. We architect, build, and maintain long-lived software platforms and applied AI systems for select partners across Europe and the Americas.',
-    'hero.status': 'Currently focused on existing client engagements.',
 
     // Focus
     'focus.index': '01 / Focus',

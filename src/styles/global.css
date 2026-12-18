@@ -27,7 +27,6 @@
   --border: rgb(17 17 16 / 0.09);
   --border-strong: rgb(17 17 16 / 0.18);
   --accent: #2555b8;
-  --status-dot: #1f7a53;
   color-scheme: light;
 }
 
@@ -41,7 +40,6 @@ html.dark {
   --border: rgb(236 236 232 / 0.09);
   --border-strong: rgb(236 236 232 / 0.2);
   --accent: #7aa2f7;
-  --status-dot: #4ade80;
   color-scheme: dark;
 }
 
