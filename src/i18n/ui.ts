@@ -40,7 +40,6 @@ export const ui = {
     'contact.copied': 'Copiado',
 
     // Footer
-    'footer.tools': 'Proyectos',
     'footer.legal.notice': 'Aviso legal',
     'footer.legal.privacy': 'Privacidad',
     'footer.legal.cookies': 'Cookies',
@@ -78,7 +77,6 @@ export const ui = {
     'contact.copied': 'Copied',
 
     // Footer
-    'footer.tools': 'Projects',
     'footer.legal.notice': 'Legal notice',
     'footer.legal.privacy': 'Privacy',
     'footer.legal.cookies': 'Cookies',
