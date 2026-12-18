@@ -19,7 +19,7 @@ export const ui = {
     'hero.location': 'valencia, es',
     'hero.title': 'Ingeniería de software independiente para sistemas en producción.',
     'hero.subtitle':
-      'Desde Valencia desde 2016. Diseñamos, construimos y mantenemos plataformas técnicas duraderas e integraciones de IA aplicada para un número reducido de clientes en Europa y América.',
+      'Con sede en Valencia, fundada en 2026. Diseñamos, construimos y mantenemos plataformas técnicas duraderas e integraciones de IA aplicada para clientes en Europa y América.',
 
     // Focus
     'focus.index': 'Enfoque',
@@ -32,6 +32,12 @@ export const ui = {
     'focus.item3.title': 'Asesoría y Operación',
     'focus.item3.desc':
       'Acompañamiento técnico senior, resolución de cuellos de botella de escalado y evolución continua de sistemas existentes.',
+
+    // Contact
+    'contact.index': 'Contacto',
+    'contact.line': 'Abiertos a hablar sobre su próximo proyecto.',
+    'contact.copy': 'Copiar',
+    'contact.copied': 'Copiado',
 
     // Footer
     'footer.tools': 'Proyectos',
@@ -51,7 +57,7 @@ export const ui = {
     'hero.location': 'valencia, es',
     'hero.title': 'Independent software engineering for production systems.',
     'hero.subtitle':
-      'Operating from Valencia since 2016. We architect, build, and maintain long-lived software platforms and applied AI systems for select partners across Europe and the Americas.',
+      'Based in Valencia, founded in 2026. We architect, build, and maintain long-lived software platforms and applied AI systems for clients across Europe and the Americas.',
 
     // Focus
     'focus.index': 'Focus',
@@ -64,6 +70,12 @@ export const ui = {
     'focus.item3.title': 'Advisory & Operations',
     'focus.item3.desc':
       'Hands-on senior technical leadership, scaling architecture, and ongoing stewardship of critical systems.',
+
+    // Contact
+    'contact.index': 'Contact',
+    'contact.line': "We're open to discussing your next project.",
+    'contact.copy': 'Copy',
+    'contact.copied': 'Copied',
 
     // Footer
     'footer.tools': 'Projects',
