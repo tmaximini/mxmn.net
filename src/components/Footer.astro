@@ -10,9 +10,9 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const legalLinks =
-  lang === 'es'
-    ? { notice: '/legal/aviso-legal/', privacy: '/legal/privacidad/', cookies: '/legal/cookies/' }
-    : { notice: '/en/legal/legal-notice/', privacy: '/en/legal/privacy/', cookies: '/en/legal/cookies/' };
+  lang === 'en'
+    ? { notice: '/legal/legal-notice/', privacy: '/legal/privacy/', cookies: '/legal/cookies/' }
+    : { notice: '/es/legal/aviso-legal/', privacy: '/es/legal/privacidad/', cookies: '/es/legal/cookies/' };
 ---
 
 <footer class="mt-auto border-t border-line">

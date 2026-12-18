@@ -10,7 +10,7 @@ interface Props {
 const { lang, currentPath } = Astro.props;
 const altLang = getAlternateLang(lang);
 const activePath = currentPath ?? Astro.url.pathname;
-const altHref = getAlternatePath(activePath, lang);
+const altHref = `${getAlternatePath(activePath, lang)}?lang=${altLang}`;
 ---
 
 <header class="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-md">

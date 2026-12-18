@@ -3,7 +3,7 @@ export const languages = {
   en: 'EN',
 } as const;
 
-export const defaultLang = 'es' as const;
+export const defaultLang = 'en' as const;
 
 export type Lang = keyof typeof languages;
 

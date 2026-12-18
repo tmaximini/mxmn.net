@@ -1,0 +1,66 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Nav from '../../../components/Nav.astro';
+import Footer from '../../../components/Footer.astro';
+
+const lang = 'es' as const;
+const path = '/es/legal/cookies/';
+---
+
+<Layout lang={lang} title="Política de Cookies — mxmn technology SL" path={path}>
+  <Nav lang={lang} currentPath={path} />
+  <main class="flex-1 px-6 py-20 sm:py-24">
+    <article class="mx-auto max-w-3xl legal">
+      <p class="section-index mb-4">Legal</p>
+      <h1>Política de Cookies</h1>
+      <p class="font-mono text-xs !text-fg-faint">Última actualización: diciembre de 2026</p>
+
+      <h2>1. ¿Qué son las cookies?</h2>
+      <p>Las cookies son pequeños archivos de texto que se almacenan en su dispositivo cuando visita un sitio web. Se utilizan para garantizar la seguridad técnica o recordar preferencias seleccionadas por el usuario.</p>
+
+      <h2>2. Cookies que utilizamos</h2>
+      <p>Actualmente, el sitio web mxmn.net utiliza únicamente cookies técnicas y de preferencia estrictamente necesarias:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Cookie</th>
+            <th>Tipo</th>
+            <th>Finalidad</th>
+            <th>Duración</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cloudflare (__cf_bm)</td>
+            <td>Técnica</td>
+            <td>Protección contra bots y seguridad del sitio</td>
+            <td>30 minutos</td>
+          </tr>
+          <tr>
+            <td>mxmn_lang</td>
+            <td>Preferencia</td>
+            <td>Recuerda el idioma seleccionado manualmente al cambiar entre inglés y español</td>
+            <td>1 año</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Este sitio web <strong>no utiliza</strong> cookies de análisis, publicidad ni seguimiento de terceros.</p>
+
+      <h2>3. Control de cookies</h2>
+      <p>Puede configurar su navegador para bloquear o eliminar cookies:</p>
+      <ul>
+        <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer">Google Chrome</a></li>
+        <li><a href="https://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-sitios-web-rastrear-preferencias" target="_blank" rel="noopener noreferrer">Mozilla Firefox</a></li>
+        <li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer">Safari</a></li>
+        <li><a href="https://support.microsoft.com/es-es/microsoft-edge/eliminar-las-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener noreferrer">Microsoft Edge</a></li>
+      </ul>
+
+      <h2>4. Actualización de esta política</h2>
+      <p>mxmn technology SL se reserva el derecho a modificar esta Política de Cookies para adaptarla a novedades legislativas o cambios en el sitio web.</p>
+
+      <h2>5. Contacto</h2>
+      <p>Si tiene cualquier duda sobre esta Política de Cookies, puede contactarnos en <a href="mailto:info@mxmn.net">info@mxmn.net</a>.</p>
+    </article>
+  </main>
+  <Footer lang={lang} />
+</Layout>
