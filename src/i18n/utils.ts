@@ -1,14 +1,14 @@
 import { ui, defaultLang, type Lang } from './ui';
 
-export const esToEnRoutes: Record<string, string> = {
-  '/': '/en/',
-  '/legal/aviso-legal/': '/en/legal/legal-notice/',
-  '/legal/privacidad/': '/en/legal/privacy/',
-  '/legal/cookies/': '/en/legal/cookies/',
+export const enToEsRoutes: Record<string, string> = {
+  '/': '/es/',
+  '/legal/legal-notice/': '/es/legal/aviso-legal/',
+  '/legal/privacy/': '/es/legal/privacidad/',
+  '/legal/cookies/': '/es/legal/cookies/',
 };
 
-export const enToEsRoutes: Record<string, string> = Object.fromEntries(
-  Object.entries(esToEnRoutes).map(([es, en]) => [en, es]),
+export const esToEnRoutes: Record<string, string> = Object.fromEntries(
+  Object.entries(enToEsRoutes).map(([en, es]) => [es, en]),
 );
 
 function normalizePath(path: string): string {
@@ -36,21 +36,21 @@ export function getLocalePath(lang: Lang, path: string = '/'): string {
 }
 
 export function getAlternateLang(lang: Lang): Lang {
-  return lang === 'es' ? 'en' : 'es';
+  return lang === 'en' ? 'es' : 'en';
 }
 
-export function getLocalizedPair(currentPath: string): { es: string; en: string } {
+export function getLocalizedPair(currentPath: string): { en: string; es: string } {
   const normalized = normalizePath(currentPath);
-  if (esToEnRoutes[normalized]) {
-    return { es: normalized, en: esToEnRoutes[normalized] };
-  }
   if (enToEsRoutes[normalized]) {
-    return { es: enToEsRoutes[normalized], en: normalized };
+    return { en: normalized, es: enToEsRoutes[normalized] };
   }
-  return { es: '/', en: '/en/' };
+  if (esToEnRoutes[normalized]) {
+    return { en: esToEnRoutes[normalized], es: normalized };
+  }
+  return { en: '/', es: '/es/' };
 }
 
 export function getAlternatePath(currentPath: string, currentLang: Lang): string {
   const pair = getLocalizedPair(currentPath);
-  return currentLang === 'es' ? pair.en : pair.es;
+  return currentLang === 'en' ? pair.es : pair.en;
 }
