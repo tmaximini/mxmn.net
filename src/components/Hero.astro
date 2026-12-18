@@ -1,6 +1,7 @@
 ---
 import { type Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
+import FieldCanvas from './FieldCanvas.astro';
 
 interface Props {
   lang: Lang;
@@ -10,41 +11,46 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<section class="relative overflow-hidden px-6 pt-36 pb-20 sm:pt-44 sm:pb-24">
-  <div class="bg-grid-warm absolute inset-0" aria-hidden="true"></div>
-  <div class="relative max-w-6xl mx-auto">
-    <p class="mono-label animate-fade-up">{t('hero.meta')}</p>
+<section class="relative overflow-hidden border-b border-line">
+  <FieldCanvas />
 
-    <h1 class="mt-8 font-display text-5xl sm:text-7xl lg:text-8xl font-bold leading-[1.02] tracking-tight text-ink animate-fade-up animate-fade-up-delay-1">
-      {t('hero.title.pre')}{' '}
-      <em class="italic text-accent">{t('hero.title.accent')}</em>{' '}
-      {t('hero.title.post')}
+  <div class="relative mx-auto max-w-5xl px-6 pt-24 pb-16 sm:pt-36 sm:pb-24">
+    <div class="animate-rise flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-faint">
+      <span>{t('hero.entity')}</span>
+      <span aria-hidden="true" class="text-line-strong">/</span>
+      <span>{t('hero.location')}</span>
+      <span aria-hidden="true" class="hidden text-line-strong sm:inline">/</span>
+      <span class="hidden tabular-nums sm:inline">39.47°N 0.38°W</span>
+      <span aria-hidden="true" class="text-line-strong">/</span>
+      <span id="valencia-clock" class="tabular-nums text-fg-muted">CET</span>
+    </div>
+
+    <h1 class="animate-rise animate-rise-1 mt-10 max-w-3xl text-[2.25rem] leading-[1.08] font-medium tracking-[-0.035em] text-fg sm:text-[3.25rem] lg:text-[3.75rem]">
+      {t('hero.title')}
     </h1>
 
-    <div class="mt-10 flex flex-col gap-10 md:flex-row md:items-end md:justify-between animate-fade-up animate-fade-up-delay-2">
-      <p class="max-w-xl text-lg leading-relaxed text-ink/60">
-        {t('hero.subtitle')}
-      </p>
-      <div class="flex flex-wrap items-center gap-5 shrink-0">
-        <a
-          href="#contacto"
-          class="inline-flex items-center px-7 py-3.5 bg-ink text-paper font-medium rounded-full hover:bg-accent transition-colors text-sm"
-        >
-          {t('hero.cta.primary')}
-        </a>
-        <a
-          href="#soluciones"
-          class="font-mono text-xs uppercase tracking-[0.18em] text-ink/60 underline decoration-ink/25 underline-offset-8 hover:text-accent hover:decoration-accent transition-colors"
-        >
-          {t('hero.cta.secondary')}
-        </a>
-      </div>
-    </div>
-
-    <div class="mt-20 border-t border-ink/10 pt-5 animate-fade-up animate-fade-up-delay-3">
-      <p class="font-mono text-xs uppercase tracking-[0.22em] text-ink/40">
-        {t('hero.label')}
-      </p>
-    </div>
+    <p class="animate-rise animate-rise-2 mt-7 max-w-xl text-base leading-[1.7] text-fg-muted sm:text-[1.0625rem]">
+      {t('hero.subtitle')}
+    </p>
   </div>
 </section>
+
+<script>
+  // Subtle live Valencia time (Europe/Madrid)
+  const clockEl = document.getElementById('valencia-clock');
+  if (clockEl) {
+    const formatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Madrid',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+      timeZoneName: 'short',
+    });
+    const updateClock = () => {
+      clockEl.textContent = formatter.format(new Date());
+    };
+    updateClock();
+    setInterval(updateClock, 1000);
+  }
+</script>

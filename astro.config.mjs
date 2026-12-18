@@ -5,7 +5,6 @@ import sitemap from '@astrojs/sitemap';
 // Map Spanish paths to their English equivalents for hreflang
 const localeMap = {
   '/': '/en/',
-  '/soluciones/': '/en/solutions/',
   '/legal/privacidad/': '/en/legal/privacy/',
   '/legal/cookies/': '/en/legal/cookies/',
   '/legal/aviso-legal/': '/en/legal/legal-notice/',
@@ -13,7 +12,7 @@ const localeMap = {
 
 // Build reverse map (en → es)
 const reverseMap = Object.fromEntries(
-  Object.entries(localeMap).map(([es, en]) => [en, es])
+  Object.entries(localeMap).map(([es, en]) => [en, es]),
 );
 
 export default defineConfig({
@@ -30,8 +29,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      changefreq: 'weekly',
-      priority: 0.7,
+      changefreq: 'monthly',
+      priority: 0.5,
       lastmod: new Date(),
       serialize(item) {
         const path = item.url.replace('https://mxmn.net', '');
@@ -50,9 +49,7 @@ export default defineConfig({
           ];
         }
 
-        // Homepage and solutions get higher priority
         if (path === '/' || path === '/en/') item.priority = 1.0;
-        else if (path.includes('soluciones') || path.includes('solutions')) item.priority = 0.9;
         else if (path.includes('legal')) item.priority = 0.3;
 
         return item;

@@ -4,14 +4,16 @@ import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 
 const lang = 'es' as const;
+const path = '/legal/aviso-legal/';
 ---
 
-<Layout lang={lang}>
-  <Nav lang={lang} />
-  <main class="pt-32 pb-24 px-6">
-    <article class="max-w-3xl mx-auto legal">
+<Layout lang={lang} title="Aviso Legal — mxmn technology SL" path={path}>
+  <Nav lang={lang} currentPath={path} />
+  <main class="flex-1 px-6 py-20 sm:py-24">
+    <article class="mx-auto max-w-3xl legal">
+      <p class="section-index mb-4">Legal</p>
       <h1>Aviso Legal</h1>
-      <p class="text-sm text-gray-400">Última actualización: 31 de marzo de 2026</p>
+      <p class="font-mono text-xs !text-fg-faint">Última actualización: diciembre de 2026</p>
 
       <h2>1. Datos identificativos</h2>
       <p>En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa al usuario de los datos del titular de este sitio web:</p>
