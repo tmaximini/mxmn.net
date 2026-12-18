@@ -12,26 +12,26 @@ export const ui = {
     // Meta
     'meta.title': 'mxmn technology SL — Sistemas de IA e Ingeniería Full-Stack',
     'meta.description':
-      'mxmn technology SL. Consultora de ingeniería independiente en Valencia. Sistemas de IA en producción, evaluación automatizada, arquitectura RGPD y plataformas cloud.',
+      'mxmn technology SL. Consultora de ingeniería independiente en Valencia. Sistemas de IA fiables, arquitectura con privacidad desde el diseño y plataformas cloud.',
 
     // Hero
     'hero.entity': 'mxmn technology s.l.',
     'hero.location': 'valencia, es',
     'hero.title': 'Sistemas de IA en producción e ingeniería de software full-stack.',
     'hero.subtitle':
-      'Consultora de ingeniería independiente con sede en Valencia. Diseñamos y desplegamos sistemas de IA de extremo a extremo, evaluación automatizada y plataformas cloud con privacidad desde el diseño.',
+      'Consultora de ingeniería independiente con sede en Valencia. Diseñamos, construimos y mantenemos sistemas de IA fiables y plataformas de software con privacidad desde el diseño para empresas en Europa y EE. UU.',
 
     // Focus
     'focus.index': 'Enfoque',
     'focus.item1.title': 'Sistemas de IA en Producción',
     'focus.item1.desc':
-      'Flujos agénticos, pipelines RAG, integraciones de voz y servidores MCP — construidos con evaluación automatizada, tests de regresión en CI y aprobación humana (HITL).',
+      'IA que responde en el día a día operativo — automatizando soporte, procesos internos y flujos complejos con precisión medible, pruebas continuas y supervisión humana donde importa.',
     'focus.item2.title': 'Arquitectura Privada y Regulada',
     'focus.item2.desc':
-      'Sistemas de IA y plataformas para RGPD y entornos regulados: inferencia en la UE, enmascaramiento de PII, cifrado con índices ciegos, protección frente a prompt-injection y acceso granular.',
+      'Pensada para sectores regulados y requisitos europeos de privacidad. Los datos sensibles de clientes y salud permanecen protegidos mediante cifrado, inferencia en la UE y control de acceso estricto.',
     'focus.item3.title': 'Plataformas Full-Stack y Cloud',
     'focus.item3.desc':
-      'Backends de alta concurrencia, arquitectura orientada a eventos en AWS, integraciones ERP y plataformas operativas internas diseñadas de extremo a extremo.',
+      'El software operativo y los backends cloud escalables sobre los que funcionan las empresas — desde plataformas de alta concurrencia hasta herramientas internas e integraciones ERP hechas para durar.',
 
     // Contact
     'contact.index': 'Contacto',
@@ -49,26 +49,26 @@ export const ui = {
     // Meta
     'meta.title': 'mxmn technology SL — AI Systems & Full-Stack Engineering',
     'meta.description':
-      'mxmn technology SL. Independent software engineering consultancy in Valencia. Production AI systems, automated evaluation, privacy-first GDPR architecture, and cloud platforms.',
+      'mxmn technology SL. Independent software engineering consultancy in Valencia. Reliable production AI systems, privacy-first architecture, and cloud platforms.',
 
     // Hero
     'hero.entity': 'mxmn technology s.l.',
     'hero.location': 'valencia, es',
     'hero.title': 'Production AI systems and full-stack software engineering.',
     'hero.subtitle':
-      'Independent engineering consultancy based in Valencia. We design and ship end-to-end AI systems, automated evaluation pipelines, and privacy-first cloud platforms.',
+      'Independent engineering consultancy based in Valencia. We design, build, and maintain reliable AI systems and privacy-first software platforms for companies across Europe and the US.',
 
     // Focus
     'focus.index': 'Focus',
     'focus.item1.title': 'Production AI Systems',
     'focus.item1.desc':
-      'Agentic workflows, RAG pipelines, voice integrations, and MCP servers — built with automated eval suites, CI regression gates, and human-in-the-loop controls.',
+      'AI that holds up in daily operations — automating support, internal workflows, and complex processes with measurable accuracy, continuous testing, and human oversight where it matters.',
     'focus.item2.title': 'Privacy-First Architecture',
     'focus.item2.desc':
-      'AI and operational systems for GDPR and regulated domains: EU-only inference, PII redaction, blind-index encryption, prompt-injection guards, and scoped access.',
+      'Built for regulated industries and strict European privacy requirements. Sensitive customer and health data stays protected through encryption, EU-hosted inference, and strict access controls.',
     'focus.item3.title': 'Full-Stack & Cloud Platforms',
     'focus.item3.desc':
-      'High-concurrency backends, event-driven cloud infrastructure, ERP integrations, and internal operational platforms architected end to end.',
+      'The operational software and scalable cloud backends businesses run on — from high-concurrency platforms to custom internal tools and ERP integrations built to last.',
 
     // Contact
     'contact.index': 'Contact',
