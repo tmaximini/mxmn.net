@@ -10,28 +10,28 @@ export type Lang = keyof typeof languages;
 export const ui = {
   es: {
     // Meta
-    'meta.title': 'mxmn technology SL — Ingeniería de Software',
+    'meta.title': 'mxmn technology SL — Sistemas de IA e Ingeniería Full-Stack',
     'meta.description':
-      'mxmn technology SL. Ingeniería de software independiente desde Valencia. Arquitectura de sistemas, IA aplicada y operación a largo plazo.',
+      'mxmn technology SL. Consultora de ingeniería independiente en Valencia. Sistemas de IA en producción, evaluación automatizada, arquitectura RGPD y plataformas cloud.',
 
     // Hero
     'hero.entity': 'mxmn technology s.l.',
     'hero.location': 'valencia, es',
-    'hero.title': 'Ingeniería de software independiente para sistemas en producción.',
+    'hero.title': 'Sistemas de IA en producción e ingeniería de software full-stack.',
     'hero.subtitle':
-      'Con sede en Valencia. Diseñamos, construimos y mantenemos plataformas técnicas duraderas e integraciones de IA aplicada para clientes en Europa y América.',
+      'Consultora de ingeniería independiente con sede en Valencia. Diseñamos y desplegamos sistemas de IA de extremo a extremo, evaluación automatizada y plataformas cloud con privacidad desde el diseño.',
 
     // Focus
     'focus.index': 'Enfoque',
-    'focus.item1.title': 'Sistemas y Arquitectura',
+    'focus.item1.title': 'Sistemas de IA en Producción',
     'focus.item1.desc':
-      'Plataformas backend, herramientas internas y APIs construidas con criterio de mantenibilidad y claridad operativa.',
-    'focus.item2.title': 'IA Aplicada',
+      'Flujos agénticos, pipelines RAG, integraciones de voz y servidores MCP — construidos con evaluación automatizada, tests de regresión en CI y aprobación humana (HITL).',
+    'focus.item2.title': 'Arquitectura Privada y Regulada',
     'focus.item2.desc':
-      'Flujos con modelos de lenguaje y automatización integrados directamente en procesos reales en producción.',
-    'focus.item3.title': 'Asesoría y Operación',
+      'Sistemas de IA y plataformas para RGPD y entornos regulados: inferencia en la UE, enmascaramiento de PII, cifrado con índices ciegos, protección frente a prompt-injection y acceso granular.',
+    'focus.item3.title': 'Plataformas Full-Stack y Cloud',
     'focus.item3.desc':
-      'Acompañamiento técnico senior, resolución de cuellos de botella de escalado y evolución continua de sistemas existentes.',
+      'Backends de alta concurrencia, arquitectura orientada a eventos en AWS, integraciones ERP y plataformas operativas internas diseñadas de extremo a extremo.',
 
     // Contact
     'contact.index': 'Contacto',
@@ -47,28 +47,28 @@ export const ui = {
   },
   en: {
     // Meta
-    'meta.title': 'mxmn technology SL — Software Engineering',
+    'meta.title': 'mxmn technology SL — AI Systems & Full-Stack Engineering',
     'meta.description':
-      'mxmn technology SL. Independent software engineering practice in Valencia. Production systems, applied AI, and long-term technical operations.',
+      'mxmn technology SL. Independent software engineering consultancy in Valencia. Production AI systems, automated evaluation, privacy-first GDPR architecture, and cloud platforms.',
 
     // Hero
     'hero.entity': 'mxmn technology s.l.',
     'hero.location': 'valencia, es',
-    'hero.title': 'Independent software engineering for production systems.',
+    'hero.title': 'Production AI systems and full-stack software engineering.',
     'hero.subtitle':
-      'Based in Valencia. We architect, build, and maintain long-lived software platforms and applied AI systems for clients across Europe and the Americas.',
+      'Independent engineering consultancy based in Valencia. We design and ship end-to-end AI systems, automated evaluation pipelines, and privacy-first cloud platforms.',
 
     // Focus
     'focus.index': 'Focus',
-    'focus.item1.title': 'Systems & Architecture',
+    'focus.item1.title': 'Production AI Systems',
     'focus.item1.desc':
-      'Backend platforms, internal operational tooling, and API ecosystems engineered for clarity and longevity.',
-    'focus.item2.title': 'Applied AI',
+      'Agentic workflows, RAG pipelines, voice integrations, and MCP servers — built with automated eval suites, CI regression gates, and human-in-the-loop controls.',
+    'focus.item2.title': 'Privacy-First Architecture',
     'focus.item2.desc':
-      'Production LLM workflows and deterministic automation wired directly into existing business operations.',
-    'focus.item3.title': 'Advisory & Operations',
+      'AI and operational systems for GDPR and regulated domains: EU-only inference, PII redaction, blind-index encryption, prompt-injection guards, and scoped access.',
+    'focus.item3.title': 'Full-Stack & Cloud Platforms',
     'focus.item3.desc':
-      'Hands-on senior technical leadership, scaling architecture, and ongoing stewardship of critical systems.',
+      'High-concurrency backends, event-driven cloud infrastructure, ERP integrations, and internal operational platforms architected end to end.',
 
     // Contact
     'contact.index': 'Contact',
